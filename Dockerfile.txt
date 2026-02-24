@@ -1,0 +1,15 @@
+FROM python:3.10-slim
+
+# Install Chrome and dependencies
+RUN apt-get update && apt-get install -y \
+    wget gnupg unzip \
+    google-chrome-stable \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies
+COPY requirements.txt .
+RUN pip install -r requirements.txt
+
+COPY main.py .
+
+CMD ["python", "main.py"]
